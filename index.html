@@ -4,20 +4,23 @@
     <meta charset="UTF-8">
     <style>
         body { background: #000; color: #fff; font-family: sans-serif; padding: 10px; }
-        .item { border-bottom: 1px solid #333; padding: 5px 0; }
-        b { color: #ffcc00; }
+        .item { color: #fff; border-bottom: 1px solid #333; padding: 10px 0; }
     </style>
 </head>
 <body>
-    <div id="data">Chargement...</div>
+    <div id="data">Chargement du programme...</div>
     <script>
-        fetch('https://api.tvmaze.com/schedule?country=FR&date=2026-06-28')
+        // Utilisation d'un proxy pour éviter le blocage CORS
+        fetch('https://api.allorigins.win/get?url=' + encodeURIComponent('https://api.tvmaze.com/schedule?country=FR&date=2026-06-28'))
             .then(res => res.json())
             .then(data => {
-                document.getElementById('data').innerHTML = data.slice(0, 5)
-                    .map(p => `<div class="item"><b>${p.network?.name || 'TV'}</b>: ${p.name}</div>`).join('');
+                const programmes = JSON.parse(data.contents);
+                document.getElementById('data').innerHTML = programmes.slice(0, 5)
+                    .map(p => `<div class="item"><b>${p.name}</b></div>`).join('');
             })
-            .catch(() => document.getElementById('data').innerHTML = "Erreur de chargement.");
+            .catch(err => {
+                document.getElementById('data').innerHTML = "Erreur : " + err;
+            });
     </script>
 </body>
 </html>
