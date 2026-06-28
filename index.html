@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; padding: 10px; }
+        .item { border-bottom: 1px solid #333; padding: 5px 0; }
+        b { color: #ffcc00; }
+    </style>
+</head>
+<body>
+    <div id="data">Chargement...</div>
+    <script>
+        fetch('https://api.tvmaze.com/schedule?country=FR&date=2026-06-28')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('data').innerHTML = data.slice(0, 5)
+                    .map(p => `<div class="item"><b>${p.network?.name || 'TV'}</b>: ${p.name}</div>`).join('');
+            })
+            .catch(() => document.getElementById('data').innerHTML = "Erreur de chargement.");
+    </script>
+</body>
+</html>
